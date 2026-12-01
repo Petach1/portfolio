@@ -3,7 +3,7 @@
 Statický web vytvořený ve frameworku **Astro** jako zápočtový projekt. Projekt demonstruje komponentovou architekturu, práci se strukturovanými daty ve formátu JSON a organizaci stylů pomocí nativních CSS standardů (`@layer`, Design Tokens v `:root`, BEM metodika, `@container` queries a přístup Mobile-First).
 
 ## Požadavky
-- Node.js (verze 18 nebo novější)
+- Node.js (verze 22.23.4+)
 
 ## Spuštění projektu
 

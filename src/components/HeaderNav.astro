@@ -11,7 +11,10 @@ interface Props {
 }
 
 const { brand, links, sticky = false } = Astro.props;
-const currentPath = Astro.url.pathname;
+// V buildu má pathname lomítko na konci ("/projekty/"), v dev režimu ne ("/projekty").
+// Před porovnáním ho proto odstraníme (kořen "/" zůstává).
+const normalize = (path: string) => (path.length > 1 ? path.replace(/\/$/, '') : path);
+const currentPath = normalize(Astro.url.pathname);
 ---
 
 <nav
@@ -33,7 +36,7 @@ const currentPath = Astro.url.pathname;
 
     <ul id="primary-navigation" class="header-nav__list">
       {links.map((link) => {
-        const isActive = currentPath === link.href;
+        const isActive = currentPath === normalize(link.href);
         return (
           <li class="header-nav__item">
             <a

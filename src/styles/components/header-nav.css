@@ -87,6 +87,17 @@
   font-weight: 600;
 }
 
+/* Bez JavaScriptu hamburger nefunguje, proto menu zůstane rozbalené a tlačítko skryté */
+@media (scripting: none) {
+  .header-nav__toggle {
+    display: none;
+  }
+
+  .header-nav__list {
+    display: flex;
+  }
+}
+
 /* Desktop (od 768px výše) */
 @media (min-width: 48rem) {
   .header-nav__toggle {

@@ -1,4 +1,9 @@
 {
+  "navigation": [
+    { "label": "Domů", "href": "/" },
+    { "label": "Projekty", "href": "/projekty" },
+    { "label": "O mně", "href": "/o-mne" }
+  ],
   "projects": [
     {
       "id": "tank-game",
