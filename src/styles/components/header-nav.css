@@ -1,0 +1,105 @@
+.header-nav {
+  border-bottom: 1px solid var(--color-border);
+  background-color: var(--color-bg);
+}
+
+/* Modifikátor pro fixní hlavičku při scrollování */
+.header-nav--sticky {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+
+.header-nav__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding-block: var(--space-4);
+}
+
+.header-nav__brand {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: var(--text-base);
+  color: var(--color-text);
+}
+
+.header-nav__brand:hover {
+  color: var(--color-primary);
+  text-decoration: none;
+}
+
+/* Mobilní tlačítko (hamburger) */
+.header-nav__toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-2) var(--space-3);
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  font-size: var(--text-sm);
+  cursor: pointer;
+}
+
+.header-nav__toggle:hover {
+  background-color: var(--color-surface-hover);
+}
+
+/* Seznam odkazů - na mobilu ve výchozím stavu skrytý */
+.header-nav__list {
+  display: none;
+  list-style: none;
+  padding: 0;
+  width: 100%;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding-top: var(--space-2);
+  border-top: 1px solid var(--color-border);
+}
+
+/* Modifikátor otevřeného mobilního menu */
+.header-nav__list--open {
+  display: flex;
+}
+
+.header-nav__link {
+  display: block;
+  padding: var(--space-2) var(--space-3);
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+  border-radius: var(--radius-sm);
+}
+
+.header-nav__link:hover {
+  color: var(--color-text);
+  background-color: var(--color-surface);
+  text-decoration: none;
+}
+
+/* Modifikátor aktivní stránky */
+.header-nav__link--active {
+  color: var(--color-text);
+  background-color: var(--color-surface);
+  font-weight: 600;
+}
+
+/* Desktop (od 768px výše) */
+@media (min-width: 48rem) {
+  .header-nav__toggle {
+    display: none;
+  }
+
+  .header-nav__list {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    width: auto;
+    padding-top: 0;
+    border-top: none;
+    gap: var(--space-1);
+  }
+}

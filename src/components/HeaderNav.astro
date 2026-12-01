@@ -1,0 +1,81 @@
+---
+interface NavLink {
+  label: string;
+  href: string;
+}
+
+interface Props {
+  brand: string;
+  links: NavLink[];
+  sticky?: boolean;
+}
+
+const { brand, links, sticky = false } = Astro.props;
+const currentPath = Astro.url.pathname;
+---
+
+<nav
+  class:list={['header-nav', { 'header-nav--sticky': sticky }]}
+  aria-label="Hlavní navigace"
+>
+  <div class="u-container header-nav__inner">
+    <a href="/" class="header-nav__brand">{brand}</a>
+
+    <button
+      type="button"
+      class="header-nav__toggle"
+      aria-expanded="false"
+      aria-controls="primary-navigation"
+      aria-label="Otevřít menu"
+    >
+      Menu
+    </button>
+
+    <ul id="primary-navigation" class="header-nav__list">
+      {links.map((link) => {
+        const isActive = currentPath === link.href;
+        return (
+          <li class="header-nav__item">
+            <a
+              href={link.href}
+              class:list={[
+                'header-nav__link',
+                { 'header-nav__link--active': isActive },
+              ]}
+              aria-current={isActive ? 'page' : undefined}
+            >
+              {link.label}
+            </a>
+          </li>
+        );
+      })}
+    </ul>
+  </div>
+</nav>
+
+<script>
+  const toggleButton = document.querySelector<HTMLButtonElement>('.header-nav__toggle');
+  const navList = document.querySelector<HTMLUListElement>('.header-nav__list');
+
+  if (toggleButton && navList) {
+    const closeMenu = () => {
+      navList.classList.remove('header-nav__list--open');
+      toggleButton.setAttribute('aria-expanded', 'false');
+      toggleButton.setAttribute('aria-label', 'Otevřít menu');
+    };
+
+    toggleButton.addEventListener('click', () => {
+      const isOpen = navList.classList.toggle('header-nav__list--open');
+      toggleButton.setAttribute('aria-expanded', String(isOpen));
+      toggleButton.setAttribute('aria-label', isOpen ? 'Zavřít menu' : 'Otevřít menu');
+    });
+
+    // Zavření menu klávesou Escape pro přístupnost
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && navList.classList.contains('header-nav__list--open')) {
+        closeMenu();
+        toggleButton.focus();
+      }
+    });
+  }
+</script>

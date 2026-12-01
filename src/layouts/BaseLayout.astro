@@ -1,0 +1,48 @@
+---
+import HeaderNav from '../components/HeaderNav.astro';
+import '../styles/main.css';
+
+interface Props {
+  title: string;
+  description?: string;
+}
+
+const {
+  title,
+  description = 'Osobní vývojářské portfolio a přehled projektů.',
+} = Astro.props;
+
+// Zatím dočasná data navigace - v dalším kroku je přesuneme do JSON souboru
+const navLinks = [
+  { label: 'Domů', href: '/' },
+  { label: 'Projekty', href: '/projekty' },
+  { label: 'O mně', href: '/o-mne' },
+];
+---
+
+<!doctype html>
+<html lang="cs">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <title>{title}</title>
+  </head>
+  <body>
+    <a href="#main-content" class="skip-link">Přeskočit na obsah</a>
+
+    <header>
+      <HeaderNav brand="~/portfolio" links={navLinks} sticky={true} />
+    </header>
+
+    <main id="main-content" class="u-container">
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="u-container site-footer__inner">
+        <p>© 2026 Petr Kaplan · Astro portfolio</p>
+      </div>
+    </footer>
+  </body>
+</html>
