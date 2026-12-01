@@ -1,0 +1,34 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/Hero.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import portfolioData from '../data/portfolio.json';
+---
+
+<BaseLayout
+  title="Projekty | Petr Kaplan"
+  description="Přehled školních a osobních programátorských projektů."
+>
+  <Hero
+    variant="compact"
+    badge="Repozitáře · GitHub"
+    title="Projekty"
+    subtitle="Výběr aplikací a webů, na kterých jsem pracoval v C#, .NET a webových technologiích."
+  />
+
+  <section class="page-section" aria-labelledby="all-projects-heading">
+    <h2 id="all-projects-heading" class="u-visually-hidden">Seznam projektů</h2>
+
+    <div class="projects-grid projects-grid--two-col">
+      {portfolioData.projects.map((project) => (
+        <ProjectCard
+          title={project.title}
+          summary={project.summary}
+          tags={project.tags}
+          repoUrl={project.repoUrl}
+          featured={project.featured}
+        />
+      ))}
+    </div>
+  </section>
+</BaseLayout>

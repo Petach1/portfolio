@@ -1,0 +1,25 @@
+---
+interface Props {
+  question: string;
+  answer: string;
+  open?: boolean;
+  variant?: 'default' | 'accent';
+}
+
+const {
+  question,
+  answer,
+  open = false,
+  variant = 'default',
+} = Astro.props;
+---
+
+<details
+  class:list={['accordion', variant === 'accent' && 'accordion--accent']}
+  open={open}
+>
+  <summary class="accordion__summary">{question}</summary>
+  <div class="accordion__content">
+    <p>{answer}</p>
+  </div>
+</details>

@@ -1,0 +1,45 @@
+{
+  "projects": [
+    {
+      "id": "tank-game",
+      "title": "TankGame",
+      "summary": "2D arkádová hra zaměřená na ovládání tanku, detekci kolizí a herní smyčku.",
+      "tags": ["C#", ".NET", "Herní logika"],
+      "repoUrl": "https://github.com/Petach1/TankGame",
+      "featured": true
+    },
+    {
+      "id": "sibenice",
+      "title": "Šibenice",
+      "summary": "Klasická slovní hra implementovaná v C# s důrazem na práci s řetězci a řízením stavu hry.",
+      "tags": ["C#", ".NET", "OOP"],
+      "repoUrl": "https://github.com/Petach1/Sibenice",
+      "featured": true
+    },
+    {
+      "id": "portfolio",
+      "title": "Osobní portfolio (SSG)",
+      "summary": "Statický web postavený v Astro s využitím kaskádových vrstev (@layer), design tokenů a BEM metodiky.",
+      "tags": ["Astro", "HTML5", "CSS3", "BEM"],
+      "repoUrl": "https://github.com/Petach1/portfolio",
+      "featured": false
+    }
+  ],
+  "faq": [
+    {
+      "question": "Jakým technologiím se věnuji nejvíce?",
+      "answer": "Hlavní základ mám v C# (.NET) a tvorbě statických webů pomocí HTML5, moderního CSS a JavaScriptu. Vedle toho píšu skripty v Luau a pracuji s relačními databázemi.",
+      "defaultOpen": true
+    },
+    {
+      "question": "Jak je tento web technicky postavený?",
+      "answer": "Web je vygenerovaný jako čistě statický HTML/CSS výstup pomocí SSG nástroje Astro. Styly jsou rozdělené do kaskádových vrstev (@layer), pojmenované podle metodiky BEM a řízené design tokeny v :root.",
+      "defaultOpen": false
+    },
+    {
+      "question": "Proč web nepoužívá CSS frameworky typu Tailwind?",
+      "answer": "Cílem projektu je prokázat zvládnutí nativních standardů CSS3 – konkrétně kaskádových vrstev, proměnných, Flexboxu, Gridu a Container Queries bez externích závislostí.",
+      "defaultOpen": false
+    }
+  ]
+}

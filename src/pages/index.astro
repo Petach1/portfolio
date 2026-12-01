@@ -1,33 +1,55 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/Hero.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import AccordionItem from '../components/AccordionItem.astro';
+import portfolioData from '../data/portfolio.json';
+
+const featuredProjects = portfolioData.projects.filter((project) => project.featured);
 ---
 
 <BaseLayout title="Petr Kaplan | Portfolio">
-  <h1>Test rozložení a navigace</h1>
-  <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
-  <h1>Test rozložení a navigace</h1>
-  <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
-  <h1>Test rozložení a navigace</h1>
-  <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
-  <h1>Test rozložení a navigace</h1>
-  <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
-  <h1>Test rozložení a navigace</h1>
-  <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
-  <h1>Test rozložení a navigace</h1>
-  <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
-  <h1>Test rozložení a navigace</h1>
-  <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
-  <h1>Test rozložení a navigace</h1>
-  <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
-  <h1>Test rozložení a navigace</h1>
-  <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
-  <h1>Test rozložení a navigace</h1>
-  <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
-  <h1>Test rozložení a navigace</h1>
-  <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
-  <h1>Test rozložení a navigace</h1>
-  <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
-  <h1>Test rozložení a navigace</h1>
-  <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
-  
+  <Hero
+    badge="Student aplikované informatiky · UHK"
+    title="Ahoj, jsem Petr."
+    subtitle="Stavím aplikace v C# a weby. Tady je přehled mých školních i vlastních projektů."
+    primaryCta={{ label: 'Všechny projekty', href: '/projekty' }}
+    secondaryCta={{ label: 'O mně a FAQ', href: '/o-mne' }}
+  />
+
+  <section class="page-section" aria-labelledby="featured-heading">
+    <div class="page-section__header">
+      <h2 id="featured-heading">Vybrané projekty</h2>
+      <a href="/projekty">Zobrazit vše →</a>
+    </div>
+
+    <div class="projects-grid">
+      {featuredProjects.map((project) => (
+        <ProjectCard
+          title={project.title}
+          summary={project.summary}
+          tags={project.tags}
+          repoUrl={project.repoUrl}
+          featured={project.featured}
+        />
+      ))}
+    </div>
+  </section>
+
+  <section class="page-section" aria-labelledby="faq-heading">
+    <div class="page-section__header">
+      <h2 id="faq-heading">Časté dotazy</h2>
+    </div>
+
+    <div class="stack-list">
+      {portfolioData.faq.map((item, index) => (
+        <AccordionItem
+          question={item.question}
+          answer={item.answer}
+          open={item.defaultOpen}
+          variant={index === 0 ? 'accent' : 'default'}
+        />
+      ))}
+    </div>
+  </section>
 </BaseLayout>

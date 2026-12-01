@@ -1,0 +1,86 @@
+.project-card-slot {
+  container-type: inline-size;
+}
+
+.project-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-4);
+  height: 100%;
+  padding: var(--space-6);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+/* Zvýrazněný projekt */
+.project-card--featured {
+  border-color: var(--color-primary);
+}
+
+/* Kompaktní zobrazení */
+.project-card--compact {
+  padding: var(--space-4);
+  gap: var(--space-3);
+}
+
+.project-card__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  margin-bottom: var(--space-2);
+}
+
+.project-card__badge {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--color-primary);
+}
+
+.project-card__summary {
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+  margin-bottom: var(--space-4);
+}
+
+.project-card__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  list-style: none;
+  padding: 0;
+}
+
+.project-card__tag {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+  background-color: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  padding: var(--space-1) var(--space-2);
+}
+
+.project-card__footer {
+  display: flex;
+  align-items: center;
+}
+
+/* 34rem (544px), přepne se do řádku */
+@container (min-width: 34rem) {
+  .project-card {
+    flex-direction: row;
+    align-items: center;
+  }
+
+  .project-card__body {
+    flex: 1;
+  }
+
+  .project-card__footer {
+    flex-shrink: 0;
+  }
+}

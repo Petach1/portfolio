@@ -1,43 +1,30 @@
-# Astro Starter Kit: Minimal
+# Osobní portfolio (Komponentový SSG Web)
 
-```sh
-npm create astro@latest -- --template minimal
-```
+Statický web vytvořený ve frameworku **Astro** jako zápočtový projekt. Projekt demonstruje komponentovou architekturu, práci se strukturovanými daty ve formátu JSON a organizaci stylů pomocí nativních CSS standardů (`@layer`, Design Tokens v `:root`, BEM metodika, `@container` queries a přístup Mobile-First).
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+## Požadavky
+- Node.js (verze 18 nebo novější)
 
-## 🚀 Project Structure
+## Spuštění projektu
 
-Inside of your Astro project, you'll see the following folders and files:
+1. **Instalace závislostí:**
+   ```bash
+   npm install
+   ```
 
-```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
-```
+2. **Spuštění lokálního vývojového serveru (`http://localhost:4321`):**
+   ```bash
+   npm run dev
+   ```
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+3. **Sestavení statického webu pro produkci (výstup do složky `dist/`):**
+   ```bash
+   npm run build
+   ```
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
-
-Any static assets, like images, can be placed in the `public/` directory.
-
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+## Struktura projektu
+- `src/components/` – znovupoužitelné UI komponenty (`HeaderNav`, `Button`, `Hero`, `ProjectCard`, `AccordionItem`)
+- `src/data/portfolio.json` – strukturovaná data projektů a častých dotazů (FAQ)
+- `src/layouts/BaseLayout.astro` – hlavní HTML5 šablona stránek
+- `src/pages/` – jednotlivé podstránky webu (`index.astro`, `projekty.astro`, `o-mne.astro`)
+- `src/styles/` – globální styly rozdělené do kaskádových vrstev (`reset`, `tokens`, `base`, `components`, `utilities`)

@@ -4,4 +4,8 @@
 @import "./tokens.css" layer(tokens);
 @import "./base.css" layer(base);
 @import "./components/header-nav.css" layer(components);
+@import "./components/button.css" layer(components);
+@import "./components/hero.css" layer(components);
+@import "./components/project-card.css" layer(components);
+@import "./components/accordion.css" layer(components);
 @import "./utilities.css" layer(utilities);

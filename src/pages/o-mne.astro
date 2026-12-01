@@ -1,0 +1,44 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/Hero.astro';
+import Button from '../components/Button.astro';
+---
+
+<BaseLayout
+  title="O mně | Petr Kaplan"
+  description="Vzdělání, technické zaměření a kontakt."
+>
+  <Hero
+    variant="compact"
+    badge="Profil · UHK FIM"
+    title="O mně"
+    subtitle="Student 1. ročníku Aplikované informatiky se zaměřením na softwarové inženýrství."
+  />
+
+  <section class="page-section" aria-labelledby="education-heading">
+    <div class="page-section__header">
+      <h2 id="education-heading">Vzdělání a zaměření</h2>
+    </div>
+
+    <p class="about-text">
+      Studuji bakalářský program Aplikovaná informatika (Softwarové inženýrství) na Fakultě
+      informatiky a managementu Univerzity Hradec Králové. Středoškolské studium v oboru IT
+      a ekonomika jsem zakončil maturitní zkouškou na Obchodní akademii T. G. Masaryka v Kostelci nad Orlicí.
+    </p>
+
+    <ul class="about-list">
+      <li>Vývoj desktopových a konzolových aplikací v C# (.NET, OOP, práce s daty)</li>
+      <li>Tvorba statických webů v sémantickém HTML5, moderním CSS3 a JavaScriptu</li>
+      <li>Základy návrhu relačních databází (SQL) a skriptování v Luau</li>
+    </ul>
+
+    <div class="hero__actions">
+      <Button href="https://github.com/Petach1" variant="primary">
+        GitHub profil
+      </Button>
+      <Button href="/projekty" variant="secondary">
+        Zpět na projekty
+      </Button>
+    </div>
+  </section>
+</BaseLayout>

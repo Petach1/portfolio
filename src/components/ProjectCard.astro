@@ -1,0 +1,52 @@
+---
+import Button from './Button.astro';
+
+interface Props {
+  title: string;
+  summary: string;
+  tags: string[];
+  repoUrl: string;
+  featured?: boolean;
+  compact?: boolean;
+}
+
+const {
+  title,
+  summary,
+  tags,
+  repoUrl,
+  featured = false,
+  compact = false,
+} = Astro.props;
+---
+
+<div class="project-card-slot">
+  <article
+    class:list={[
+      'project-card',
+      featured && 'project-card--featured',
+      compact && 'project-card--compact',
+    ]}
+  >
+    <div class="project-card__body">
+      <div class="project-card__header">
+        <h3 class="project-card__title">{title}</h3>
+        {featured && <span class="project-card__badge">Vybraný</span>}
+      </div>
+
+      <p class="project-card__summary">{summary}</p>
+
+      <ul class="project-card__tags" aria-label="Použité technologie">
+        {tags.map((tag) => (
+          <li class="project-card__tag">{tag}</li>
+        ))}
+      </ul>
+    </div>
+
+    <div class="project-card__footer">
+      <Button href={repoUrl} variant="secondary" size="sm">
+        GitHub repozitář
+      </Button>
+    </div>
+  </article>
+</div>
