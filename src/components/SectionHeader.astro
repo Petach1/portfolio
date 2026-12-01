@@ -1,0 +1,24 @@
+---
+interface Props {
+  id: string;
+  title: string;
+  linkLabel?: string;
+  linkHref?: string;
+  bordered?: boolean;
+}
+
+const {
+  id,
+  title,
+  linkLabel,
+  linkHref,
+  bordered = false,
+} = Astro.props;
+---
+
+<div class:list={['section-header', bordered && 'section-header--bordered']}>
+  <h2 id={id} class="section-header__title">{title}</h2>
+  {linkLabel && linkHref && (
+    <a href={linkHref} class="section-header__link">{linkLabel}</a>
+  )}
+</div>

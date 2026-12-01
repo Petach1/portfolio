@@ -14,34 +14,21 @@ main {
   padding-block: var(--space-8);
 }
 
-h1,
-h2,
-h3 {
+h1,h2,h3 {
   line-height: var(--leading-tight);
   font-weight: 700;
   letter-spacing: -0.02em;
 }
 
-h1 {
-  font-size: var(--text-2xl);
-}
-
-h2 {
-  font-size: var(--text-xl);
-}
-
-h3 {
-  font-size: var(--text-lg);
-}
+h1 {font-size: var(--text-2xl);}
+h2 {font-size: var(--text-xl);}
+h3 {font-size: var(--text-lg);}
 
 a {
   color: var(--color-primary);
   text-decoration: none;
 }
-
-a:hover {
-  text-decoration: underline;
-}
+a:hover {text-decoration: underline;}
 
 :focus-visible {
   outline: 2px solid var(--color-primary);
@@ -56,17 +43,7 @@ a:hover {
   font-size: var(--text-sm);
 }
 
-.page-section {
-  padding-top: var(--space-8);
-}
-
-.page-section__header {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: var(--space-4);
-  margin-bottom: var(--space-4);
-}
+.page-section {padding-top: var(--space-8);}
 
 .projects-grid {
   display: grid;

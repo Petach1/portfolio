@@ -1,8 +1,10 @@
 {
   "navigation": [
     { "label": "Domů", "href": "/" },
+    { "label": "O mně", "href": "/o-mne" },
     { "label": "Projekty", "href": "/projekty" },
-    { "label": "O mně", "href": "/o-mne" }
+    { "label": "Kontakt", "href": "/kontakt" }
+
   ],
   "projects": [
     {
@@ -33,18 +35,54 @@
   "faq": [
     {
       "question": "Jakým technologiím se věnuji nejvíce?",
-      "answer": "Hlavní základ mám v C# (.NET) a tvorbě statických webů pomocí HTML5, moderního CSS a JavaScriptu. Vedle toho píšu skripty v Luau a pracuji s relačními databázemi.",
+      "answer": "Hlavní základ mám v C# (.NET) a tvorbě statických webů. Momentálně se učím Javu a v té chci také pokračovat dále se svými budoucími projekty.",
       "defaultOpen": true
     },
     {
       "question": "Jak je tento web technicky postavený?",
-      "answer": "Web je vygenerovaný jako čistě statický HTML/CSS výstup pomocí SSG nástroje Astro. Styly jsou rozdělené do kaskádových vrstev (@layer), pojmenované podle metodiky BEM a řízené design tokeny v :root.",
+      "answer": "Web je vygenerovaný jako čistě statický HTML/CSS výstup pomocí SSG nástroje Astro. Styly jsou rozdělené do vrstev (@layer), pojmenované podle BEM a řízené tokeny v :root.",
       "defaultOpen": false
     },
     {
       "question": "Proč web nepoužívá CSS frameworky typu Tailwind?",
-      "answer": "Cílem projektu je prokázat zvládnutí nativních standardů CSS3 – konkrétně kaskádových vrstev, proměnných, Flexboxu, Gridu a Container Queries bez externích závislostí.",
+      "answer": "Zatím nemám žádnou zkušenost s těmito nástroji, proto jsem čistě použil CSS3 a BEM metodiku. V budoucnu plánuju ale Tailwind a další frameworky vyzkoušet a popřípadě web přepsat.",
       "defaultOpen": false
+    }
+  ],
+  "contacts": [
+    {
+      "id": "email",
+      "title": "E-mail",
+      "badge": "Preferovaný",
+      "value": "kaplape1@uhk.cz",
+      "description": "Nejrychlejší cesta pro přímou domluvu, dotazy k projektům nebo pracovní nabídky.",
+      "actionLabel": "Napsat e-mail",
+      "actionHref": "mailto:kaplape1@uhk.cz",
+      "featured": true
+    },
+    {
+      "id": "github",
+      "title": "GitHub",
+      "value": "github.com/Petach1",
+      "description": "Zdrojové kódy repozitářů, školní práce a rozpracované projekty.",
+      "actionLabel": "Otevřít GitHub",
+      "actionHref": "https://github.com/Petach1",
+      "external": true
+    },
+    {
+      "id": "linkedin",
+      "title": "LinkedIn",
+      "value": "linkedin.com/in/petr-kaplan",
+      "description": "Profesionální síť pro navazování kontaktů a sdílení zkušeností.",
+      "actionLabel": "Otevřít LinkedIn",
+      "actionHref": "https://www.linkedin.com/in/petr-kaplan",
+      "external": true  
+    },
+    {
+      "id": "location",
+      "title": "Lokalita",
+      "value": "Hradec Králové / Pardubický kraj",
+      "description": "Osobní setkání v okolí Hradce Králové a Pardubic nebo spolupráce na dálku."
     }
   ]
 }

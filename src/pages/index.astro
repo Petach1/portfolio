@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Hero from '../components/Hero.astro';
+import SectionHeader from '../components/SectionHeader.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import AccordionItem from '../components/AccordionItem.astro';
 import portfolioData from '../data/portfolio.json';
@@ -10,18 +11,20 @@ const featuredProjects = portfolioData.projects.filter((project) => project.feat
 
 <BaseLayout title="Petr Kaplan | Portfolio">
   <Hero
-    badge="Student aplikované informatiky · UHK"
     title="Ahoj, jsem Petr."
-    subtitle="Stavím aplikace v C# a weby. Tady je přehled mých školních i vlastních projektů."
+    subtitle="Stavím aplikace v C# a statické weby. Zde bude přehled mých projektů, jak školních tak vlastních."
     primaryCta={{ label: 'Všechny projekty', href: '/projekty' }}
-    secondaryCta={{ label: 'O mně a FAQ', href: '/o-mne' }}
+    secondaryCta={{ label: 'O mně', href: '/o-mne' }}
   />
 
   <section class="page-section" aria-labelledby="featured-heading">
-    <div class="page-section__header">
-      <h2 id="featured-heading">Vybrané projekty</h2>
-      <a href="/projekty">Zobrazit vše →</a>
-    </div>
+    <SectionHeader
+      id="featured-heading"
+      title="Vybrané projekty"
+      linkLabel="Zobrazit vše →"
+      linkHref="/projekty"
+      bordered={true}
+    />
 
     <div class="projects-grid">
       {featuredProjects.map((project) => (
@@ -36,9 +39,11 @@ const featuredProjects = portfolioData.projects.filter((project) => project.feat
   </section>
 
   <section class="page-section" aria-labelledby="faq-heading">
-    <div class="page-section__header">
-      <h2 id="faq-heading">Časté dotazy</h2>
-    </div>
+    <SectionHeader
+      id="faq-heading"
+      title="Časté dotazy"
+      bordered={true}
+    />
 
     <div class="stack-list">
       {portfolioData.faq.map((item, index) => (

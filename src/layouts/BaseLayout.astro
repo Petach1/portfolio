@@ -22,16 +22,13 @@ const navLinks = portfolioData.navigation;
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <title>{title}</title>
   </head>
   <body>
     <a href="#main-content" class="skip-link">Přeskočit na obsah</a>
 
-    <header>
-      <HeaderNav brand="~/portfolio" links={navLinks} sticky={true} />
-    </header>
+    <HeaderNav brand="~/portfolio" links={navLinks} sticky={true} />
 
     <main id="main-content" class="u-container">
       <slot />

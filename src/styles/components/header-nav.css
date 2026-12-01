@@ -3,7 +3,6 @@
   background-color: var(--color-bg);
 }
 
-/* Modifikátor pro fixní hlavičku při scrollování */
 .header-nav--sticky {
   position: sticky;
   top: 0;
@@ -31,7 +30,7 @@
   text-decoration: none;
 }
 
-/* Mobilní tlačítko (hamburger) */
+/* Hamburger */
 .header-nav__toggle {
   display: inline-flex;
   align-items: center;
@@ -87,7 +86,7 @@
   font-weight: 600;
 }
 
-/* Bez JavaScriptu hamburger nefunguje, proto menu zůstane rozbalené a tlačítko skryté */
+/* Bez JavaScriptu hamburger nefunguje, proto menu zůstane a tlačítko se skryje */
 @media (scripting: none) {
   .header-nav__toggle {
     display: none;
@@ -98,7 +97,7 @@
   }
 }
 
-/* Desktop (od 768px výše) */
+/* Desktop (od 768px+) */
 @media (min-width: 48rem) {
   .header-nav__toggle {
     display: none;

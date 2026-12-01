@@ -1,6 +1,4 @@
 ---
-import Button from './Button.astro';
-
 interface Props {
   title: string;
   summary: string;
@@ -44,9 +42,14 @@ const {
     </div>
 
     <div class="project-card__footer">
-      <Button href={repoUrl} variant="secondary" size="sm">
+      <a
+        href={repoUrl}
+        class="btn btn--secondary btn--sm"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
         GitHub repozitář
-      </Button>
+      </a>
     </div>
   </article>
 </div>

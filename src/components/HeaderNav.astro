@@ -17,44 +17,43 @@ const normalize = (path: string) => (path.length > 1 ? path.replace(/\/$/, '') :
 const currentPath = normalize(Astro.url.pathname);
 ---
 
-<nav
-  class:list={['header-nav', { 'header-nav--sticky': sticky }]}
-  aria-label="Hlavní navigace"
->
-  <div class="u-container header-nav__inner">
-    <a href="/" class="header-nav__brand">{brand}</a>
+<header class:list={['header-nav', { 'header-nav--sticky': sticky }]}>
+  <nav aria-label="Hlavní navigace">
+    <div class="u-container header-nav__inner">
+      <a href="/" class="header-nav__brand">{brand}</a>
 
-    <button
-      type="button"
-      class="header-nav__toggle"
-      aria-expanded="false"
-      aria-controls="primary-navigation"
-      aria-label="Otevřít menu"
-    >
-      Menu
-    </button>
+      <button
+        type="button"
+        class="header-nav__toggle"
+        aria-expanded="false"
+        aria-controls="primary-navigation"
+        aria-label="Otevřít menu"
+      >
+        Menu
+      </button>
 
-    <ul id="primary-navigation" class="header-nav__list">
-      {links.map((link) => {
-        const isActive = currentPath === normalize(link.href);
-        return (
-          <li class="header-nav__item">
-            <a
-              href={link.href}
-              class:list={[
-                'header-nav__link',
-                { 'header-nav__link--active': isActive },
-              ]}
-              aria-current={isActive ? 'page' : undefined}
-            >
-              {link.label}
-            </a>
-          </li>
-        );
-      })}
-    </ul>
-  </div>
-</nav>
+      <ul id="primary-navigation" class="header-nav__list">
+        {links.map((link) => {
+          const isActive = currentPath === normalize(link.href);
+          return (
+            <li class="header-nav__item">
+              <a
+                href={link.href}
+                class:list={[
+                  'header-nav__link',
+                  { 'header-nav__link--active': isActive },
+                ]}
+                aria-current={isActive ? 'page' : undefined}
+              >
+                {link.label}
+              </a>
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+  </nav>
+</header>
 
 <script>
   const toggleButton = document.querySelector<HTMLButtonElement>('.header-nav__toggle');

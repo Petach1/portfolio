@@ -5,20 +5,15 @@ import ProjectCard from '../components/ProjectCard.astro';
 import portfolioData from '../data/portfolio.json';
 ---
 
-<BaseLayout
-  title="Projekty | Petr Kaplan"
-  description="Přehled školních a osobních programátorských projektů."
->
+<BaseLayout title="Projekty | Petr Kaplan">
   <Hero
     variant="compact"
-    badge="Repozitáře · GitHub"
     title="Projekty"
     subtitle="Výběr aplikací a webů, na kterých jsem pracoval v C#, .NET a webových technologiích."
   />
 
   <section class="page-section" aria-labelledby="all-projects-heading">
     <h2 id="all-projects-heading" class="u-visually-hidden">Seznam projektů</h2>
-
     <div class="projects-grid projects-grid--two-col">
       {portfolioData.projects.map((project) => (
         <ProjectCard
@@ -27,7 +22,6 @@ import portfolioData from '../data/portfolio.json';
           tags={project.tags}
           repoUrl={project.repoUrl}
           featured={project.featured}
-          compact
         />
       ))}
     </div>

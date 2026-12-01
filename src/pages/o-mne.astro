@@ -1,7 +1,8 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Hero from '../components/Hero.astro';
-import Button from '../components/Button.astro';
+import SectionHeader from '../components/SectionHeader.astro';
+
 ---
 
 <BaseLayout
@@ -10,15 +11,35 @@ import Button from '../components/Button.astro';
 >
   <Hero
     variant="compact"
-    badge="Profil · UHK FIM"
     title="O mně"
-    subtitle="Student 1. ročníku Aplikované informatiky se zaměřením na softwarové inženýrství."
+    subtitle="Jsem student, je mi 19 let a rád programuju a učím se novým věcem. Jsem otevřen novým zkušenostem i mimo můj obor."
   />
+  
+
+  <section class="page-section" aria-labelledby="job-heading">
+    <SectionHeader
+      id="job-heading"
+      title="Pracovní zkušenosti"
+      bordered={true}
+    />
+
+    <p class="about-text">
+      Při studiu působím na technické zákaznické podpoře ve společnosti T-Mobile.
+    </p>
+
+    <ul class="about-list">
+      <li>Diagnostika a řešení technických potíží se službami a připojením</li>
+      <li>Komunikace se zákazníky a hledání funkčních řešení jejich požadavků</li>
+      <li>Práce s interními diagnostickými a tiketovacími systémy</li>
+    </ul>
+  </section>
 
   <section class="page-section" aria-labelledby="education-heading">
-    <div class="page-section__header">
-      <h2 id="education-heading">Vzdělání a zaměření</h2>
-    </div>
+    <SectionHeader
+      id="education-heading"
+      title="Vzdělání a zaměření"
+      bordered={true}
+    />
 
     <p class="about-text">
       Studuji bakalářský program Aplikovaná informatika (Softwarové inženýrství) na Fakultě
@@ -31,14 +52,6 @@ import Button from '../components/Button.astro';
       <li>Tvorba statických webů v sémantickém HTML5, moderním CSS3 a JavaScriptu</li>
       <li>Základy návrhu relačních databází (SQL)</li>
     </ul>
-
-    <div class="hero__actions">
-      <Button href="https://github.com/Petach1" variant="primary">
-        GitHub profil
-      </Button>
-      <Button href="/projekty" variant="secondary">
-        Zpět na projekty
-      </Button>
-    </div>
   </section>
+
 </BaseLayout>

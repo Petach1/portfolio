@@ -7,5 +7,7 @@
 @import "./components/button.css" layer(components);
 @import "./components/hero.css" layer(components);
 @import "./components/project-card.css" layer(components);
+@import "./components/contact-card.css" layer(components);
 @import "./components/accordion.css" layer(components);
+@import "./components/section-header.css" layer(components);
 @import "./utilities.css" layer(utilities);

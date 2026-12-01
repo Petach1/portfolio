@@ -1,0 +1,35 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/Hero.astro';
+import SectionHeader from '../components/SectionHeader.astro';
+import ContactCard from '../components/ContactCard.astro';
+import portfolioData from '../data/portfolio.json';
+---
+
+<BaseLayout
+  title="Kontakt | Petr Kaplan"
+  description="Kontaktní údaje a odkazy na profily."
+>
+  <Hero
+    variant="compact"
+    title="Kontakt"
+    subtitle="Máš dotaz k některému z projektů nebo nabídku spolupráce? Ozvi se přes některý z kanálů níže."
+  />
+  
+  <div class="contact-grid">
+      {portfolioData.contacts.map((contact) => (
+        <ContactCard
+          title={contact.title}
+          value={contact.value}
+          badge={contact.badge}
+          description={contact.description}
+          actionLabel={contact.actionLabel}
+          actionHref={contact.actionHref}
+          external={contact.external}
+          featured={contact.featured}
+        />
+      ))}
+    </div>
+
+    
+</BaseLayout>

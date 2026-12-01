@@ -1,0 +1,47 @@
+---
+interface Props {
+  title: string;
+  badge?: string;
+  value: string;
+  description: string;
+  actionLabel?: string;
+  actionHref?: string;
+  external?: boolean;
+  featured?: boolean;
+}
+
+const {
+  title,
+  badge,
+  value,
+  description,
+  actionLabel,
+  actionHref,
+  external = false,
+  featured = false,
+} = Astro.props;
+---
+
+<article class:list={['contact-card', featured && 'contact-card--featured']}>
+  <div class="contact-card__body">
+    <div class="contact-card__header">
+      <h3 class="contact-card__title">{title}</h3>
+      {badge && <span class="contact-card__badge">{badge}</span>}
+    </div>
+
+    <p class="contact-card__description">{description}</p>
+  </div>
+
+  {actionLabel && actionHref && (
+    <div class="contact-card__footer">
+      <a
+        href={actionHref}
+        class:list={['btn', 'btn--sm', featured ? 'btn--primary' : 'btn--secondary']}
+        target={external ? '_blank' : undefined}
+        rel={external ? 'noopener noreferrer' : undefined}
+      >
+        {actionLabel}
+      </a>
+    </div>
+  )}
+</article>

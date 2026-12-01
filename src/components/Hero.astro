@@ -1,13 +1,10 @@
 ---
-import Button from './Button.astro';
-
 interface CtaLink {
   label: string;
   href: string;
 }
 
 interface Props {
-  badge?: string;
   title: string;
   subtitle: string;
   primaryCta?: CtaLink;
@@ -16,7 +13,6 @@ interface Props {
 }
 
 const {
-  badge,
   title,
   subtitle,
   primaryCta,
@@ -26,21 +22,21 @@ const {
 ---
 
 <section class:list={['hero', variant === 'compact' && 'hero--compact']}>
-  {badge && <p class="hero__badge">{badge}</p>}
+  
   <h1 class="hero__title">{title}</h1>
   <p class="hero__subtitle">{subtitle}</p>
 
   {(primaryCta || secondaryCta) && (
-    <div class="hero__actions">
+    <div class="btn-group">
       {primaryCta && (
-        <Button href={primaryCta.href} variant="primary">
+        <a href={primaryCta.href} class="btn btn--primary">
           {primaryCta.label}
-        </Button>
+        </a>
       )}
       {secondaryCta && (
-        <Button href={secondaryCta.href} variant="secondary">
+        <a href={secondaryCta.href} class="btn btn--secondary">
           {secondaryCta.label}
-        </Button>
+        </a>
       )}
     </div>
   )}

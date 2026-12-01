@@ -1,0 +1,18 @@
+.section-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-4);
+  margin-bottom: var(--space-4);
+}
+
+/* Modifikátor pro oddělení hlavičky spodní linkou */
+.section-header--bordered {
+  padding-bottom: var(--space-3);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.section-header__title {margin: 0;}
+
+.section-header__link {font-size: var(--text-sm);}
