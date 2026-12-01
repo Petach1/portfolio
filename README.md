@@ -9,7 +9,7 @@ Statický web vytvořený ve frameworku **Astro** jako zápočtový projekt. Pro
 
 1. **Instalace závislostí:**
    ```bash
-   npm install
+   npm ci
    ```
 
 2. **Spuštění lokálního vývojového serveru (`http://localhost:4321`):**
